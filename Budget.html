@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Budget - MoneyMap</title>
+    <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <h1>Monthly Budget</h1>
+  <form onsubmit="setBudget(event)">
+    <input type="number" id="budgetLimit" placeholder="Enter Budget Limit" required />
+    <button type="submit">Set Budget</button>
+  </form>
+
+  <div id="budgetDisplay" style="margin-top: 20px;"></div>
+
+  <script>
+    function setBudget(event) {
+      event.preventDefault();
+      const budget = document.getElementById('budgetLimit').value;
+      document.getElementById('budgetDisplay').innerHTML = `Budget Set: ₹${budget}`;
+    }
+  </script>
+</body>
+</html>

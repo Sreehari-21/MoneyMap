@@ -1,0 +1,271 @@
+/* =======================================
+   GLOBAL RESET & CSS VARIABLES (Design System)
+========================================== */
+:root {
+  --color-primary: #2e86de;
+  --color-primary-dark: #1b4f72;
+  --color-secondary: #5372d6;
+  --color-accent: #92aec5;
+  --color-light: #f9f9f9;
+  --color-background: #f3f3f3;
+  --color-text: #222;
+  --color-heading: #130f40;
+  --color-card-bg: #ffffff;
+  --color-border: #dbe2ef;
+  --color-nav-link: #e0e0e0;
+  --color-footer: #888;
+
+  --font-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-size-base: 1rem;
+  --radius: 10px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  --transition: all 0.3s ease-in-out;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-base);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+  padding: var(--spacing-lg);
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+}
+
+/* =======================================
+   HEADER & NAVIGATION
+========================================== */
+header {
+  background-color: var(--color-primary);
+  color: #fff;
+  padding: var(--spacing-lg) 0;
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 700;
+}
+
+nav a {
+  color: var(--color-nav-link);
+  margin: 0 var(--spacing-md);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+nav a:hover,
+nav a:focus {
+  color: #fff;
+  text-decoration: underline;
+  outline: none;
+}
+
+/* =======================================
+   HERO SECTION
+========================================== */
+.hero {
+  background: linear-gradient(to right, var(--color-accent), var(--color-secondary));
+  padding: var(--spacing-lg);
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  border-radius: var(--radius);
+  color: #fff;
+}
+
+.hero h2 {
+  font-size: 2.25rem;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-heading);
+}
+
+.hero p {
+  font-size: 1.15rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* =======================================
+   CARD GRID
+========================================== */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) 0;
+}
+
+/* =======================================
+   CARD COMPONENT
+========================================== */
+.card {
+  background-color: var(--color-card-bg);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-sm);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* =======================================
+   FORMS
+========================================== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+input,
+textarea {
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+button:hover,
+button:focus {
+  background-color: var(--color-primary-dark);
+  outline: none;
+}
+
+/* =======================================
+   PROGRESS BAR
+========================================== */
+progress {
+  width: 100%;
+  height: 20px;
+  margin-top: var(--spacing-sm);
+  appearance: none;
+  accent-color: var(--color-primary);
+}
+
+/* =======================================
+   FOOTER
+========================================== */
+footer {
+  text-align: center;
+  margin-top: var(--spacing-lg);
+  color: var(--color-footer);
+  font-size: 0.9rem;
+  padding-bottom: var(--spacing-md);
+}
+
+/* =======================================
+   RESPONSIVE DESIGN
+========================================== */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .hero h2 {
+    font-size: 1.75rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .card {
+    padding: var(--spacing-md);
+  }
+}
+
+/* ================================
+   FORM SECTION STYLES (Login & Register)
+================================== */
+.form-section {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.login-form label {
+  font-weight: 600;
+  margin-top: var(--spacing-sm);
+}
+
+.new-user {
+  margin-top: var(--spacing-lg);
+  text-align: center;
+}
+
+.new-user p {
+  margin-bottom: var(--spacing-sm);
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.btn-secondary {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  background-color: var(--color-secondary);
+  color: #fff;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  outline: none;
+}

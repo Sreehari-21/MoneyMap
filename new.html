@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Login to MoneyMap</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome Back</h2>
+    <p>Please log in to access your account.</p>
+  </section>
+
+  <section class="form-section">
+    <form action="/login" method="post" class="login-form">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="new-user">
+      <p>New to NPC?</p>
+      <a href="register.html" class="btn-secondary">Create an Account</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 NPC Web Portal. All rights reserved.
+  </footer>
+
+</body>
+</html>

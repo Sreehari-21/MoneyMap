@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Expenses - MoneyMap</title>
+<link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <h1>Track Expenses</h1>
+  <form onsubmit="addExpense(event)">
+    <input type="text" id="expenseName" placeholder="Expense Name" required />
+    <input type="number" id="expenseAmount" placeholder="Amount" required />
+    <button type="submit">Add Expense</button>
+  </form>
+
+  <h3>Expense List</h3>
+  <ul id="expenseList"></ul>
+
+  <script>
+    const expenses = [];
+
+    function addExpense(event) {
+      event.preventDefault();
+      const name = document.getElementById('expenseName').value;
+      const amount = document.getElementById('expenseAmount').value;
+
+      expenses.push({ name, amount });
+      displayExpenses();
+    }
+
+    function displayExpenses() {
+      const list = document.getElementById('expenseList');
+      list.innerHTML = '';
+      expenses.forEach((e, i) => {
+        const li = document.createElement('li');
+        li.textContent = `${e.name}: ₹${e.amount}`;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

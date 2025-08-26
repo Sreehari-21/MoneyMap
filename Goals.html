@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Goals - MoneyMap</title>
+    <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <h1>Savings Goals</h1>
+  <form onsubmit="setGoal(event)">
+    <input type="text" id="goalName" placeholder="Goal Name" required />
+    <input type="number" id="goalTarget" placeholder="Target Amount" required />
+    <input type="number" id="goalSaved" placeholder="Amount Saved" required />
+    <button type="submit">Save Goal</button>
+  </form>
+
+  <div id="goalDisplay" style="margin-top: 20px;"></div>
+
+  <script>
+    function setGoal(event) {
+      event.preventDefault();
+      const name = document.getElementById('goalName').value;
+      const target = parseInt(document.getElementById('goalTarget').value);
+      const saved = parseInt(document.getElementById('goalSaved').value);
+      const percent = Math.round((saved / target) * 100);
+
+      document.getElementById('goalDisplay').innerHTML = `
+        <p><strong>Goal:</strong> ₹${target} for ${name}</p>
+        <p><strong>Saved:</strong> ₹${saved} (${percent}%)</p>
+        <progress value="${percent}" max="100"></progress>
+      `;
+    }
+  </script>
+</body>
+</html>
